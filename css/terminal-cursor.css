@@ -1,0 +1,190 @@
+/* ========================================================
+   Terminal Cursor — Retro CRT Terminal for WordPress Comments
+   ======================================================== */
+
+/* --- Terminal window frame --- */
+.terminal-cursor-wrapper {
+	position: relative;
+	width: 100%;
+	background: #0a0e0a;
+	border-radius: 8px;
+	border: 1px solid #1a2e1a;
+	box-shadow:
+		0 0 20px rgba(0, 255, 0, 0.05),
+		0 8px 32px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(0, 255, 0, 0.04);
+	overflow: hidden;
+	font-family: "SF Mono", "Fira Code", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* --- Title bar --- */
+.terminal-cursor-titlebar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	background: #111611;
+	border-bottom: 1px solid #1a2e1a;
+	user-select: none;
+}
+
+.terminal-cursor-dots {
+	display: flex;
+	gap: 6px;
+}
+
+.terminal-cursor-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.terminal-cursor-dot--red {
+	background: #ff5f57;
+	box-shadow: 0 0 4px rgba(255, 95, 87, 0.4);
+}
+
+.terminal-cursor-dot--yellow {
+	background: #ffbd2e;
+	box-shadow: 0 0 4px rgba(255, 189, 46, 0.4);
+}
+
+.terminal-cursor-dot--green {
+	background: #28c840;
+	box-shadow: 0 0 4px rgba(40, 200, 64, 0.4);
+}
+
+.terminal-cursor-title {
+	flex: 1;
+	text-align: center;
+	font-size: 11px;
+	color: #3a5a3a;
+	letter-spacing: 0.05em;
+}
+
+/* --- Textarea body --- */
+.terminal-cursor-body {
+	position: relative;
+	padding: 0;
+}
+
+.terminal-cursor-wrapper #comment {
+	display: block;
+	width: 100%;
+	min-height: 180px;
+	background: transparent;
+	color: #00ff00;
+	border: none;
+	border-radius: 0;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.7;
+	padding: 16px;
+	caret-color: #00ff00;
+	resize: vertical;
+	box-sizing: border-box;
+	text-shadow: 0 0 6px rgba(0, 255, 0, 0.35);
+}
+
+.terminal-cursor-wrapper #comment::placeholder {
+	color: #2a4a2a;
+	text-shadow: none;
+}
+
+.terminal-cursor-wrapper #comment:focus {
+	outline: none;
+}
+
+/* --- Prompt prefix --- */
+.terminal-cursor-prompt {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 16px 0 16px 16px;
+	color: #00aa00;
+	font-size: 14px;
+	line-height: 1.7;
+	pointer-events: none;
+	user-select: none;
+	text-shadow: 0 0 6px rgba(0, 255, 0, 0.3);
+	white-space: nowrap;
+	z-index: 1;
+}
+
+.terminal-cursor-prompt-user {
+	color: #00dd66;
+}
+
+.terminal-cursor-prompt-path {
+	color: #00aaff;
+}
+
+.terminal-cursor-prompt-symbol {
+	color: #00ff00;
+}
+
+/* --- Scanline overlay (CRT effect) --- */
+.terminal-cursor-scanlines {
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		to bottom,
+		transparent 0px,
+		transparent 2px,
+		rgba(0, 0, 0, 0.15) 2px,
+		rgba(0, 0, 0, 0.15) 4px
+	);
+	pointer-events: none;
+	z-index: 2;
+	border-radius: 0 0 7px 7px;
+}
+
+/* --- Glow pulse on focus --- */
+.terminal-cursor-wrapper.focused {
+	border-color: #1a3e1a;
+	box-shadow:
+		0 0 30px rgba(0, 255, 0, 0.08),
+		0 0 60px rgba(0, 255, 0, 0.03),
+		0 8px 32px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(0, 255, 0, 0.06);
+}
+
+/* --- Blinking cursor indicator in title bar --- */
+.terminal-cursor-status {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #1a3e1a;
+	transition: background 0.2s;
+}
+
+.terminal-cursor-wrapper.focused .terminal-cursor-status {
+	background: #00ff00;
+	box-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
+	animation: terminal-cursor-pulse 2s ease-in-out infinite;
+}
+
+@keyframes terminal-cursor-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+
+/* --- Bottom status bar --- */
+.terminal-cursor-statusbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 6px 14px;
+	background: #111611;
+	border-top: 1px solid #1a2e1a;
+	font-size: 10px;
+	color: #2a4a2a;
+	letter-spacing: 0.04em;
+	user-select: none;
+}
+
+.terminal-cursor-statusbar-mode {
+	color: #00aa44;
+	font-weight: 600;
+	text-transform: uppercase;
+}
